@@ -1,5 +1,9 @@
 ﻿# Samengestelde stalen ligger (NEN-EN 1993-1-1)
 
+## Online app
+
+De publieke webapp is beschikbaar via GitHub Pages: https://wubbevanderveen2008-cmd.github.io/samengestelde_ligger/
+
 Toetst een samengestelde stalen ligger, bijvoorbeeld een koker met een plaat eronder, een HEA met
 een lamel, of twee UNP's met platen. De invoer staat in Excel en het rapport komt ook in Excel.
 
