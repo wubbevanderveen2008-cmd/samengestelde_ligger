@@ -1,5 +1,5 @@
 @echo off
-title Samengestelde stalen ligger - localhost:5000
+title Doorsnede calculator - Python
 cd /d "%~dp0"
-python server.py
-pause
+python doorsnede_app.py
+if errorlevel 1 pause

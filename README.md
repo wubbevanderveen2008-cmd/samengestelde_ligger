@@ -1,20 +1,22 @@
-﻿# Samengestelde stalen ligger (NEN-EN 1993-1-1)
+# Doorsnede calculator en samengestelde ligger
 
-## Online app
+## Doorsnede calculator
 
-De publieke webapp is beschikbaar via GitHub Pages: https://wubbevanderveen2008-cmd.github.io/samengestelde_ligger/
+De Python-desktopapp berekent alleen geometrische doorsnede-eigenschappen. Kies hout C24 met eigen
+breedte en hoogte, of staal S235 uit de profielbibliotheek. Je kunt meerdere stalen onderdelen
+samenstellen, zoals een koker met plaat of twee hoekprofielen. De doorsnede en de waardes veranderen
+direct bij aanpassingen. Dit is geen ligger-, sterkte- of verbindingstoets.
 
-Toetst een samengestelde stalen ligger, bijvoorbeeld een koker met een plaat eronder, een HEA met
-een lamel, of twee UNP's met platen. De invoer staat in Excel en het rapport komt ook in Excel.
+GitHub bewaart de Python-broncode; GitHub Pages kan Python niet uitvoeren. Download of clone de
+repository en start de app lokaal.
 
 ## Starten
-- **Website (aanbevolen):** dubbelklik op **`Start_website.bat`** (of voer `python server.py` uit). De browser opent dan
-  `http://localhost:5000`. Sluit het zwarte venster om de website te stoppen.
-- Desktop-app met Excel als invoer: dubbelklik op **`Start_app.bat`**, of voer `python app.py` uit in VS Code.
+- **Doorsnede calculator:** dubbelklik op **`Start_website.bat`** (of voer `python doorsnede_app.py` uit).
+- **Oud Excel-liggerprogramma:** dubbelklik op **`Start_app.bat`**, of voer `python app.py` uit in VS Code.
 - Zonder GUI: `python bereken.py Invoer_samengestelde_ligger.xlsx`
 - Eenmalig nodig: `python -m pip install openpyxl numpy matplotlib`
 
-## Werkwijze
+## Werkwijze Excel-liggerprogramma
 1. **Nieuw invoerbestand**: dit maakt een Excel-bestand met de bladen *Invoer*, *Profielen* en *Toelichting*.
 2. Vul de **gele cellen** op het blad *Invoer* in en sla het bestand op:
    - normen: gevolgklasse, belastingcategorie (psi), gamma_M
@@ -25,10 +27,11 @@ een lamel, of twee UNP's met platen. De invoer staat in Excel en het rapport kom
 3. **Bereken**: dit maakt `Rapport_<naam>.xlsx` met samenvatting, doorsnede-eigenschappen,
    classificatie, krachtsverloop (grafieken) en alle tussenstappen.
 
-## Profielen
+## Profielen in de doorsnede calculator
 IPE, HEA, HEB, HEM, UNP, SHS/RHS (warm EN 10210 en koud EN 10219), CHS, platen,
-gelaste I-profielen en gelaste kokers. Eigenschappen worden exact uit de geometrie berekend
-(zie `test_kern.py` voor de vergelijking met het tabellenboek).
+gelaste I-profielen, gelaste kokers, maatwerk L- en T-profielen en rechthoekige C24-houten balken.
+Standaardprofielen gebruiken de maten uit `profielen.py`; maatwerkprofielen gebruiken de ingevulde
+afmetingen. Afrondingen en fabricagetoleranties kunnen de werkelijke profielwaardes beïnvloeden.
 
 ## Plaatsing van onderdelen
 - `Stapel`: onder het vorige stapel-onderdeel (van boven naar onder), horizontaal gecentreerd + dy
